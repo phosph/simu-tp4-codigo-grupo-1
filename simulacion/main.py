@@ -42,7 +42,7 @@ def generar_csv_resultados():
                 resultados = sim.simular()
                 
                 # Nombre del archivo CSV para esta combinación
-                nombre_csv = f"RESULTADOS_SIMU_UTIMS_{c_utims}_AUTOS_{c_autos}.csv"
+                nombre_csv = f"resultados/RESULTADOS_SIMU_UTIMS_{c_utims}_AUTOS_{c_autos}.csv"
                 
                 # Verificar si el archivo ya existe (si es la primera ejecución o no)
                 archivo_existe = os.path.isfile(nombre_csv)
@@ -61,9 +61,9 @@ def generar_csv_resultados():
                 # Imprimir resumen de resultados
                 print(f"  Archivo: {nombre_csv}")
                 print(f"  Entradas: R={resultados['NTR']}, A={resultados['NTA']}, V={resultados['NTV']}")
-                print(f"  Derivaciones: {resultados['cant_deriv_rojos']} ({resultados['p_deriv']:.2f}%)")
-                print(f"  Prom. Permanencia: UTIMs={resultados['pea_utims']:.2f} min, Autos={resultados['pea_autos']:.2f} min")
-                print(f"  Ociosidad: UTIMs={resultados['prom_ociosidad_utims']:.2f}%, Autos={resultados['prom_ociosidad_autos']:.2f}%")
+                print(f"  Derivaciones: {resultados['CANTIDAD_DERIVACIONES_ROJOS']} ({resultados['PORCENTAJE_DERIVACIONES']:.2f}%)")
+                print(f"  Prom. Permanencia: UTIMs={resultados['PEA_UTIMS']:.2f} min, Autos={resultados['PEA_AUTOS']:.2f} min")
+                print(f"  Ociosidad: UTIMs={resultados['PROMEDIO_OCIOSIDAD_UTIMS']:.2f}%, Autos={resultados['PROMEDIO_OCIOSIDAD_AUTOS']:.2f}%")
 
 
 def main():

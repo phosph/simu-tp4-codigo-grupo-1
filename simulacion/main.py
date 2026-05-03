@@ -4,20 +4,19 @@ import os
 from simulacion import Simulacion
 from funciones import *
 
-
 def generar_csv_resultados():
     """
     Genera todas las combinaciones de simulaciones y las guarda en CSVs individuales.
-    c_utims: 8 a 18
-    c_autos: 2 a 23
+    c_utims: 5, 8, 12, 16, 20
+    c_autos: 2, 5, 10, 16, 20, 24
     
-    Crea 242 archivos CSV, uno para cada combinación:
+    Crea 30 archivos CSV, uno para cada combinación:
     RESULTADOS_SIMU_UTIMS_N_AUTOS_M.csv
     """
     
     # Rangos de parámetros
-    rango_utims = range(8, 19)
-    rango_autos = range(2, 24)  
+    rango_utims = [5, 8, 12, 16, 20]
+    rango_autos = [2, 5, 10, 16, 20, 24]  
     
     total_combinaciones = len(list(rango_utims)) * len(list(rango_autos))
     contador = 0
@@ -48,7 +47,7 @@ def generar_csv_resultados():
                 archivo_existe = os.path.isfile(nombre_csv)
                 
                 # Abrir archivo en modo append
-                with open(nombre_csv, mode='a', newline='', encoding='utf-8') as csvfile:
+                with open(nombre_csv, mode='a', newline='', encoding='utf-8-sig') as csvfile:
                     writer = csv.DictWriter(csvfile, fieldnames=encabezados)
                     
                     # Escribir encabezado solo si es la primera vez
@@ -89,6 +88,12 @@ def main():
         default=4,
         help="Cantidad de autos - solo para modo simple"
     )
+    parser.add_argument(
+        "--anios",
+        type=float,
+        default=1,
+        help="Cantidad de años de simulación - solo para modo simple (multiplicador de TIEMPO_FINAL)"
+    )
 
     args = parser.parse_args()
 
@@ -96,20 +101,22 @@ def main():
         print("=" * 60)
         print("GENERANDO TODAS LAS COMBINACIONES DE SIMULACIONES")
         print("=" * 60)
-        print("UTIMs: 8 a 18")
-        print("Autos: 2 a 23")
-        print(f"Total de combinaciones por ciclo: {11 * 22} = 242")
-        print("\nSe crearán 242 archivos CSV distintos:")
+        print("UTIMs: 5, 8, 12, 16, 20")
+        print("Autos: 2, 5, 10, 16, 20, 24")
+        print(f"Total de combinaciones por ciclo: 30")
+        print("\nSe crearán 30 archivos CSV distintos:")
         print("RESULTADOS_SIMU_UTIMS_N_AUTOS_M.csv")
-        print("\nEl proceso se repetirá en un loop infinito")
         print("(cada vuelta agregará una fila a cada CSV)")
         print("=" * 60)
         generar_csv_resultados()
     else:
         # Modo simple: una sola simulación
-        print(f"Ejecutando simulación simple: UTIMs={args.c_utims}, Autos={args.c_autos}")
+        # 1 año en minutos (365 días * 24 horas * 60 minutos)
+        tiempo_final = 525600 * args.anios
+        print(f"Ejecutando simulación simple: UTIMs={args.c_utims}, Autos={args.c_autos}, Años={args.anios}")
+        print(f"Tiempo final: {tiempo_final} minutos ({tiempo_final / 525600:.2f} años)")
         sim = Simulacion(c_utims=args.c_utims, c_autos=args.c_autos)
-        resultados = sim.simular()
+        resultados = sim.simular(tiempo_final)
         print("\nResultados:")
         for clave, valor in resultados.items():
             print(f"  {clave}: {valor}")
